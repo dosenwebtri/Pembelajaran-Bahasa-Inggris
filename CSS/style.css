@@ -1,0 +1,593 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Inheritance: font, ukuran, dan warna teks diwariskan ke elemen di dalam body */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #111111;
+  background-color: #ffffff;
+}
+
+main {
+  flex: 1;
+}
+
+/* Type selector */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Group selector: tiga judul berbagi aturan yang sama */
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. TOMBOL (dipakai di semua halaman)
+   -------------------------------------------------------------------------- */
+
+.tombol {
+  display: inline-block;
+  padding: 10px 20px;
+  font: inherit;
+  text-align: center;
+  color: #111111;
+  background-color: #ffffff;
+  border: 2px solid #555555;
+  cursor: pointer;
+}
+
+.tombol:hover {
+  background-color: #f4f4f4;
+  text-decoration: none;
+}
+
+.tombol-gelap {
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #333333;
+  border-color: #333333;
+}
+
+.tombol-gelap:hover {
+  background-color: #000000;
+}
+
+.tombol-abu {
+  font-weight: 700;
+  background-color: #bbbbbb;
+}
+
+.tombol-abu:hover {
+  background-color: #a8a8a8;
+}
+
+.tombol-kecil {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. HEADER DAN NAVIGASI
+   -------------------------------------------------------------------------- */
+
+.header-situs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 40px;
+  border-bottom: 2px solid #333333;
+}
+
+.logo a {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  background-color: #bbbbbb;
+  border: 2px solid #555555;
+}
+
+.logo a:hover {
+  text-decoration: none;
+}
+
+.menu-utama {
+  flex: 1;
+}
+
+/* Child selector (>): hanya ul yang langsung berada di dalam nav */
+.menu-utama > ul {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+}
+
+/* Descendant selector (spasi): semua link di dalam menu */
+.menu-utama a {
+  display: block;
+  padding: 4px 0;
+  font-weight: 500;
+  color: #555555;
+  border-bottom: 3px solid transparent;
+}
+
+.menu-utama a:hover {
+  color: #111111;
+  text-decoration: none;
+}
+
+.menu-utama a.aktif {
+  font-weight: 700;
+  color: #111111;
+  border-bottom-color: #111111;
+}
+
+.header-situs .tombol {
+  padding: 8px 22px;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. FOOTER
+   -------------------------------------------------------------------------- */
+
+.footer-situs {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 40px;
+  font-size: 14px;
+  background-color: #bbbbbb;
+  border-top: 2px solid #333333;
+}
+
+.footer-situs ul {
+  display: flex;
+}
+
+/* Adjacent sibling (+) dan pseudo-element (::before):
+   garis pemisah "|" hanya muncul di antara item, bukan sebelum item pertama */
+.footer-situs li + li::before {
+  content: "|";
+  margin: 0 12px;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. HALAMAN BERANDA (index.html)
+   -------------------------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+  background-color: #f4f4f4;
+  border-bottom: 1px solid #aaaaaa;
+}
+
+.hero h1 {
+  margin-bottom: 16px;
+  font-size: 34px;
+  line-height: 1.35;
+}
+
+.hero p {
+  max-width: 46ch;
+  color: #555555;
+}
+
+.aksi-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.gambar-hero img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border: 2px solid #aaaaaa;
+}
+
+.pilih-topik {
+  padding: 32px 40px 40px;
+}
+
+.pilih-topik h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.daftar-topik {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.kartu-topik a {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  background-color: #ffffff;
+  border: 2px solid #555555;
+}
+
+.kartu-topik a:hover {
+  background-color: #f4f4f4;
+  text-decoration: none;
+}
+
+.kartu-topik img {
+  width: 100%;
+  height: 110px;
+  margin-bottom: 12px;
+  object-fit: cover;
+  border: 2px solid #aaaaaa;
+}
+
+/* Opacity: gambar sedikit memudar saat kartu di-hover */
+.kartu-topik a:hover img {
+  opacity: 0.8;
+}
+
+.kartu-topik h3 {
+  font-size: 16px;
+}
+
+.kuis-harian {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 12px 20px;
+  background-color: #bbbbbb;
+  border: 2px solid #555555;
+}
+
+.kuis-harian p {
+  font-weight: 700;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. KOMPONEN BERSAMA HALAMAN TOPIK DAN KUIS
+   -------------------------------------------------------------------------- */
+
+.halaman {
+  padding: 0 40px 40px;
+}
+
+/* Breadcrumb: pemisah ">" dibuat dengan li + li::before */
+.breadcrumb {
+  padding-top: 20px;
+  font-size: 14px;
+  color: #555555;
+}
+
+.breadcrumb ol {
+  display: flex;
+}
+
+.breadcrumb li + li::before {
+  content: ">";
+  margin: 0 8px;
+}
+
+.judul-halaman {
+  margin: 14px 0 22px;
+  font-size: 28px;
+}
+
+.dua-kolom {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  align-items: start;
+  gap: 32px;
+}
+
+/* Progress bar: kotak luar + isi yang lebarnya diatur class */
+.progres {
+  height: 16px;
+  margin-bottom: 22px;
+  border: 2px solid #555555;
+}
+
+.progres div {
+  height: 100%;
+  background-color: #333333;
+}
+
+.isi-20 {
+  width: 20%;
+}
+
+.isi-60 {
+  width: 60%;
+}
+
+/* Panel samping (Daftar Kata dan Papan Soal) */
+.panel {
+  padding: 18px;
+  background-color: #f4f4f4;
+  border: 2px solid #555555;
+}
+
+.panel h2 {
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
+.panel .tombol {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. HALAMAN TOPIK (topik.html)
+   -------------------------------------------------------------------------- */
+
+.kartu-kata {
+  padding: 28px;
+  text-align: center;
+  border: 3px solid #333333;
+}
+
+.kartu-kata img {
+  width: 100%;
+  max-width: 380px;
+  height: 240px;
+  margin: 0 auto 18px;
+  object-fit: cover;
+  border: 2px solid #aaaaaa;
+}
+
+.kata-inggris {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ucapan {
+  margin-bottom: 24px;
+  font-size: 18px;
+  color: #555555;
+}
+
+.kontrol-kartu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.daftar-kata li {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  background-color: #ffffff;
+  border: 2px solid #555555;
+}
+
+/* Pseudo-element: tanda centang dibuat lewat CSS, bukan diketik di HTML */
+.daftar-kata li::before {
+  content: "[ ] ";
+}
+
+.daftar-kata li.selesai::before {
+  content: "[v] ";
+}
+
+.daftar-kata li.sekarang {
+  font-weight: 700;
+  background-color: #bbbbbb;
+}
+
+.daftar-kata + .tombol {
+  margin-top: 22px;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. HALAMAN KUIS (kuis.html)
+   -------------------------------------------------------------------------- */
+
+.nomor-soal {
+  margin: 24px 0 8px;
+  font-weight: 700;
+}
+
+.kotak-soal {
+  padding: 28px;
+  text-align: center;
+  border: 3px solid #333333;
+}
+
+.kotak-soal img {
+  width: 100%;
+  max-width: 360px;
+  height: 220px;
+  margin: 0 auto 18px;
+  object-fit: cover;
+  border: 2px solid #aaaaaa;
+}
+
+.kotak-soal fieldset {
+  border: 0;
+}
+
+.pertanyaan {
+  width: 100%;
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pilihan {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Attribute selector: radio asli disembunyikan, label yang tampil sebagai tombol */
+.pilihan input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+
+.pilihan label {
+  display: block;
+  padding: 16px;
+  font-size: 17px;
+  background-color: #f4f4f4;
+  border: 2px solid #555555;
+  cursor: pointer;
+}
+
+.pilihan label:hover {
+  background-color: #e6e6e6;
+}
+
+/* Adjacent sibling (+) dan pseudo-class (:checked):
+   label tepat setelah radio yang dipilih menjadi abu dan tebal */
+.pilihan input:checked + label {
+  font-weight: 700;
+  background-color: #bbbbbb;
+}
+
+.pilihan input:focus-visible + label {
+  outline: 3px solid #333333;
+  outline-offset: 2px;
+}
+
+.kolom-kanan {
+  padding-top: 14px;
+}
+
+.bintang {
+  margin-bottom: 24px;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  background-color: #bbbbbb;
+  border: 2px solid #555555;
+}
+
+.papan-soal ol {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+/* Default: soal yang sudah dijawab (hitam) */
+.papan-soal li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #333333;
+  border: 2px solid #555555;
+}
+
+.papan-soal li.sekarang {
+  color: #111111;
+  background-color: #bbbbbb;
+}
+
+/* General sibling (~): semua soal setelah soal sekarang belum dijawab (putih) */
+.papan-soal li.sekarang ~ li {
+  color: #111111;
+  background-color: #ffffff;
+}
+
+.keterangan {
+  margin-bottom: 48px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+
+/* --------------------------------------------------------------------------
+   9. TAMPILAN LAYAR KECIL
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 800px) {
+  .header-situs {
+    flex-wrap: wrap;
+    padding: 12px 20px;
+  }
+
+  .menu-utama {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .menu-utama > ul {
+    gap: 20px;
+  }
+
+  .hero,
+  .dua-kolom {
+    grid-template-columns: 1fr;
+  }
+
+  .hero,
+  .pilih-topik,
+  .halaman {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .daftar-topik {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pilihan {
+    grid-template-columns: 1fr;
+  }
+
+  .kuis-harian,
+  .footer-situs {
+    flex-direction: column;
+    text-align: center;
+  }
+}
