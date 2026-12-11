@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis: Tebak Gambar - KataKu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header-situs">
+    <div class="logo">
+      <a href="index.html">LOGO KataKu</a>
+    </div>
+    <nav class="menu-utama" aria-label="Menu utama">
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="topik.html">Topik</a></li>
+        <li><a href="kuis.html" class="aktif">Kuis</a></li>
+        <li><a href="#">Bintang Saya</a></li>
+      </ul>
+    </nav>
+    <a href="#" class="tombol tombol-gelap">Masuk</a>
+  </header>
+
+  <main class="halaman">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li>Tebak Gambar</li>
+      </ol>
+    </nav>
+
+    <div class="dua-kolom">
+      <section>
+        <h1 class="judul-halaman">Kuis: Tebak Gambar</h1>
+        <p class="nomor-soal">Soal 3 dari 5</p>
+        <div class="progres" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="Kemajuan kuis">
+          <div class="isi-60"></div>
+        </div>
+
+        <form id="form-kuis" class="kotak-soal" action="kuis.html" method="get">
+          <figure>
+            <img src="images/apel.svg" alt="Gambar apel" width="400" height="300">
+          </figure>
+          <fieldset>
+            <legend class="pertanyaan">Apa bahasa Inggris gambar ini?</legend>
+            <div class="pilihan">
+              <input type="radio" id="jawab-a" name="jawaban" value="A" checked>
+              <label for="jawab-a">A. Apple</label>
+
+              <input type="radio" id="jawab-b" name="jawaban" value="B">
+              <label for="jawab-b">B. Banana</label>
+
+              <input type="radio" id="jawab-c" name="jawaban" value="C">
+              <label for="jawab-c">C. Orange</label>
+
+              <input type="radio" id="jawab-d" name="jawaban" value="D">
+              <label for="jawab-d">D. Grape</label>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <div class="kolom-kanan">
+        <aside class="bintang">Bintang: 2 &#9733; &#9733;</aside>
+
+        <aside class="panel papan-soal">
+          <h2>Papan Soal</h2>
+          <ol>
+            <li>1</li>
+            <li>2</li>
+            <li class="sekarang">3</li>
+            <li>4</li>
+            <li>5</li>
+          </ol>
+          <p class="keterangan">
+            Hitam: sudah dijawab<br>
+            Abu: soal sekarang
+          </p>
+          <button type="submit" form="form-kuis" class="tombol tombol-gelap">Periksa Jawaban</button>
+          <a href="kuis.html" class="tombol">Soal Berikutnya &gt;</a>
+          <a href="index.html" class="tombol tombol-kecil">Keluar</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-situs">
+    <nav aria-label="Tautan footer">
+      <ul>
+        <li><a href="#">KataKu</a></li>
+        <li><a href="#">Untuk Guru &amp; Orang Tua</a></li>
+        <li><a href="#">Kontak</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 KataKu</p>
+  </footer>
+</body>
+</html>
